@@ -153,3 +153,88 @@ main > .qform    { animation: fadeUp 0.6s ease 0.25s both; }
 
 html, body { max-width: 100%; overflow-x: hidden; }
 .wrap { padding-left: 16px; padding-right: 16px; }
+
+/* =====================================================
+   HAMBURGER & MOBILE NAV ANIMATIONS
+   ===================================================== */
+#hamburger {
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#hamburger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+#hamburger:active {
+  transform: scale(0.95);
+}
+
+/* Nav link hover & active-press motion */
+#nav a,
+#nav .toggle {
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+#nav a:hover {
+  transform: translateX(4px);
+}
+
+#nav .toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Smooth drawer reveal on mobile when #header gets .nav-open */
+@media (max-width: 820px) {
+  #header #nav {
+    display: block;
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, max-height 0.3s ease;
+  }
+
+  #header.nav-open #nav {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 80vh;
+    pointer-events: auto;
+  }
+
+  #header.nav-open #hamburger {
+    transform: rotate(90deg);
+  }
+}
+
+/* =====================================================
+   DESKTOP DROPDOWN SMOOTH HOVER
+   ===================================================== */
+@media (min-width: 821px) {
+  /* Closed state */
+  #nav .submenu {
+    display: block; /* keeps it animatable instead of display: none */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  }
+
+  /* Open state on hover (or when clicked open) */
+  #nav li:hover > .submenu,
+  #nav li.open > .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* Slightly rotate the ▼ arrow when hovering or open */
+  #nav li:hover > .row .toggle,
+  #nav li.open > .row .toggle {
+    transform: rotate(180deg);
+    transition: transform 0.25s ease;
+  }
+}
