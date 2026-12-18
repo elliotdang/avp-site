@@ -121,3 +121,35 @@ main > .qform    { animation: fadeUp 0.6s ease 0.25s both; }
   font-size: 0.9rem;
   color: #b7c6ca;
 }
+
+@media (max-width: 820px) {
+  #hamburger { display: inline-flex; }
+  #header:not(.nav-open) #nav { display: none; }
+  #header.nav-open #nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #15272c;
+    padding: 12px 16px;
+    z-index: 50;
+  }
+  #header .menu { flex-direction: column; gap: 4px; }
+
+  .home .hero h1 { font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1.1; }
+  .home .services .grid,
+  .home .values .grid,
+  .home .pack .grid,
+  .home .cta .wrap,
+  .qgrid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .home .pack .photo { min-height: 220px; }
+  .home .btns { flex-wrap: wrap; }
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+.wrap { padding-left: 16px; padding-right: 16px; }
