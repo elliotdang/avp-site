@@ -1,0 +1,123 @@
+/* =====================================================
+   TEXT ANIMATIONS
+   Linked from index.html with:
+   <link rel="stylesheet" href="animations.css">
+   ===================================================== */
+
+/* The movement: text starts a little lower and invisible, then slides up */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Home page: hero text appears one piece at a time ---------- */
+.home .hero h1   { animation: fadeUp 0.8s ease both; }
+.home .hero p    { animation: fadeUp 0.8s ease 0.2s both; }   /* 0.2s = wait before starting */
+.home .hero .btns{ animation: fadeUp 0.8s ease 0.4s both; }
+
+/* ---------- Other pages: title, text and boxes fade up ---------- */
+main > .crumbs,
+main > h1        { animation: fadeUp 0.6s ease both; }
+main > .desc     { animation: fadeUp 0.6s ease 0.15s both; }
+main > .section  { animation: fadeUp 0.6s ease 0.25s both; }
+main > .faq      { animation: fadeUp 0.6s ease 0.25s both; }
+main > .qform    { animation: fadeUp 0.6s ease 0.25s both; }
+
+/* ---------- Cards appear one after another ---------- */
+.cards .card { animation: fadeUp 0.5s ease both; }
+.cards .card:nth-child(1) { animation-delay: 0.1s; }
+.cards .card:nth-child(2) { animation-delay: 0.2s; }
+.cards .card:nth-child(3) { animation-delay: 0.3s; }
+.cards .card:nth-child(4) { animation-delay: 0.4s; }
+
+/* ---------- Small hover effects ---------- */
+.card { transition: transform 0.2s ease, border-color 0.2s ease; }
+.card:hover { transform: translateY(-3px); }
+.home .svc h3 { transition: color 0.2s ease; }
+
+/* ---------- Respect people who turn animations off on their computer ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+
+/* =====================================================
+   BUTTON HOVER EFFECTS
+   ===================================================== */
+
+/* Home page buttons (Explore our services, Request a quote, etc.) */
+.home .hbtn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.home .hbtn:hover {
+  transform: translateY(-3px);                      /* lifts up */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);       /* soft shadow underneath */
+}
+.home .hbtn:active { transform: translateY(0); box-shadow: none; }   /* pressed down */
+
+/* The arrow slides to the right */
+.home .hbtn span { display: inline-block; transition: transform 0.2s ease; }
+.home .hbtn:hover span { transform: translateX(5px); }
+
+/* The outlined "Request a quote" button fills in white */
+.home .hbtn.outline:hover { background: #fff; color: #15272c; }
+
+/* "Discuss your packaging" link */
+.home .pack a.link { display: inline-block; transition: transform 0.2s ease; }
+.home .pack a.link:hover { transform: translateX(5px); }
+
+/* Quote form button and the "Open draft content" button */
+.qsubmit, .doc-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.qsubmit:hover:not(:disabled), .doc-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.08);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.site-footer {
+  background: #15272c;
+  color: #f3f6f6;
+  border-top: 1px solid #2b444b;
+  padding: 32px 0 20px;
+  margin-top: 48px;
+}
+
+.site-footer .wrap {
+  max-width: none;
+  margin-left: 0;
+  padding-left: 24px; /* change to 0 for true 0px edge flush */
+  padding-right: 24px;
+}
+
+.footer-brand {
+  padding-left: 0;
+  margin-left: 0;
+  text-align: left;
+}
+
+.footer-brand p {
+  margin: 6px 0 0;
+  color: #cbd5d8;
+}
+
+.footer-col a {
+  color: #e2ecee;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.9rem;
+  color: #b7c6ca;
+}
